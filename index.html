@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>ClassTrack | Student Attendance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="ClassTrack home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>ClassTrack<span class="brand-dot">.</span></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <a class="nav-link active" href="#attendance">
+        <span class="nav-icon" aria-hidden="true">▦</span> Attendance
+      </a>
+      <a class="nav-link" href="#students">
+        <span class="nav-icon" aria-hidden="true">♙</span> Students
+      </a>
+      <div class="sidebar-note">
+        <span class="note-icon" aria-hidden="true">✦</span>
+        <strong>Stay on track</strong>
+        <p>A little progress each day adds up to big results.</p>
+      </div>
+      <div class="sidebar-footer"><span class="online-dot"></span> Your data is saved on this device</div>
+    </aside>
+
+    <main class="main-content" id="attendance">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Attendance</strong></div>
+        <div class="topbar-date"><span aria-hidden="true">◷</span> <span id="today-label"></span></div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow">YOUR CLASSROOM, AT A GLANCE</div>
+          <h1>Attendance <span class="heading-sparkle" aria-hidden="true">✳</span></h1>
+          <p>Keep your class organized. Every day, all in one place.</p>
+        </div>
+        <button class="button button-primary" id="add-student-shortcut" type="button">
+          <span aria-hidden="true">＋</span> Add student
+        </button>
+      </section>
+
+      <section class="summary-grid" aria-label="Attendance summary">
+        <article class="summary-card">
+          <div class="summary-top"><span class="summary-icon purple" aria-hidden="true">♙</span><span class="summary-caption">CLASS SIZE</span></div>
+          <div class="summary-value" id="student-count">0</div>
+          <div class="summary-foot">students enrolled</div>
+        </article>
+        <article class="summary-card">
+          <div class="summary-top"><span class="summary-icon green" aria-hidden="true">✓</span><span class="summary-caption">PRESENT TODAY</span></div>
+          <div class="summary-value" id="present-count">0</div>
+          <div class="summary-foot"><span class="status-dot green-dot"></span> marked present</div>
+        </article>
+        <article class="summary-card">
+          <div class="summary-top"><span class="summary-icon orange" aria-hidden="true">↗</span><span class="summary-caption">ABSENT TODAY</span></div>
+          <div class="summary-value" id="absent-count">0</div>
+          <div class="summary-foot"><span class="status-dot orange-dot"></span> marked absent</div>
+        </article>
+        <article class="summary-card highlight-card">
+          <div class="summary-top"><span class="summary-icon blue" aria-hidden="true">◔</span><span class="summary-caption">CLASS ATTENDANCE</span></div>
+          <div class="summary-value"><span id="daily-rate">0</span><span class="value-percent">%</span></div>
+          <div class="summary-foot">of enrolled students present</div>
+        </article>
+      </section>
+
+      <section class="workspace-grid">
+        <section class="panel attendance-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Class register</h2>
+              <p>Mark each student's attendance for the selected day.</p>
+            </div>
+            <label class="date-picker">
+              <span aria-hidden="true">▣</span>
+              <span class="sr-only">Attendance date</span>
+              <input id="attendance-date" type="date">
+            </label>
+          </div>
+          <div class="table-toolbar">
+            <div class="table-count"><span class="count-marker"></span><span id="register-count">0 students</span></div>
+            <span class="table-hint">Choose Present or Absent for each student</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">STUDENT</th>
+                  <th scope="col">ROLL NO.</th>
+                  <th scope="col">TODAY'S STATUS</th>
+                </tr>
+              </thead>
+              <tbody id="student-list"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="empty-state">
+            <div class="empty-illustration" aria-hidden="true">♙</div>
+            <h3>Your class starts here</h3>
+            <p>Add your first student to begin taking attendance.</p>
+            <button class="button button-outline" id="empty-add-button" type="button">＋ Add your first student</button>
+          </div>
+          <div class="panel-footnote"><span aria-hidden="true">ⓘ</span> Attendance is saved automatically on this device.</div>
+        </section>
+
+        <aside class="side-column" id="students">
+          <section class="panel add-panel">
+            <div class="side-heading">
+              <span class="side-heading-icon" aria-hidden="true">＋</span>
+              <div><h2>Add a student</h2><p>Build your class list</p></div>
+            </div>
+            <form id="student-form">
+              <label for="student-name">Student name</label>
+              <input id="student-name" name="name" type="text" placeholder="e.g. Alex Morgan" maxlength="70" required>
+              <label for="student-roll">Roll number</label>
+              <input id="student-roll" name="roll" type="text" placeholder="e.g. 101" maxlength="30" required>
+              <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+              <button class="button button-primary add-submit" type="submit">Add to class <span aria-hidden="true">→</span></button>
+            </form>
+          </section>
+
+          <section class="report-card">
+            <div class="report-art" aria-hidden="true"><span>▤</span><i>✦</i></div>
+            <div class="report-copy">
+              <span class="report-kicker">QUICK INSIGHT</span>
+              <h2>Ready for a report?</h2>
+              <p>Get a clear snapshot of attendance for your selected day.</p>
+              <button class="report-link" id="generate-report" type="button">Generate report <span aria-hidden="true">→</span></button>
+            </div>
+          </section>
+        </aside>
+      </section>
+
+      <section class="panel report-panel" id="report-panel" hidden aria-live="polite">
+        <div class="report-panel-heading">
+          <div>
+            <div class="eyebrow">CLASS SUMMARY</div>
+            <h2>Attendance report</h2>
+            <p id="report-date"></p>
+          </div>
+          <button class="button button-outline print-button" id="print-report" type="button">Print report</button>
+        </div>
+        <p class="report-summary" id="report-summary"></p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">STUDENT</th><th scope="col">ROLL NO.</th><th scope="col">STATUS</th></tr></thead>
+            <tbody id="report-list"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="page-footer">Made for focused classrooms <span aria-hidden="true">✦</span></footer>
+    </main>
+  </div>
+</body>
+</html>
